@@ -10,79 +10,14 @@ interface TextBlockProps {
 }
 
 function TextBlock({ children }: TextBlockProps) {
-    const [isHighlighted, setIsHighlighted] = useState(false)
-    const blockRef = useRef<HTMLDivElement>(null)
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    // Highlight when section is in the center area of viewport
-                    if (entry.isIntersecting) {
-                        const rect = entry.boundingClientRect
-                        const windowHeight = window.innerHeight
-                        const elementCenter = rect.top + rect.height / 2
-                        const viewportCenter = windowHeight / 2
-
-                        // Check if element center is near viewport center
-                        const distanceFromCenter = Math.abs(elementCenter - viewportCenter)
-                        const threshold = windowHeight * 0.4 // 40% of viewport height
-
-                        setIsHighlighted(distanceFromCenter < threshold)
-                    } else {
-                        setIsHighlighted(false)
-                    }
-                })
-            },
-            {
-                threshold: [0, 0.25, 0.5, 0.75, 1],
-                rootMargin: '-20% 0px -20% 0px',
-            }
-        )
-
-        if (blockRef.current) {
-            observer.observe(blockRef.current)
-        }
-
-        return () => {
-            if (blockRef.current) {
-                observer.unobserve(blockRef.current)
-            }
-        }
-    }, [])
-
     return (
         <div
-            ref={blockRef}
-            className="relative transition-all duration-700 ease-out box-border"
+            className="relative box-border"
             style={{
                 marginBottom: 'clamp(1.5rem, 4vw, 3rem)',
-                opacity: isHighlighted ? 1 : 0.4,
             }}
         >
-            {/* Highlight glow effect */}
-            <div
-                className="absolute pointer-events-none rounded-2xl transition-all duration-700 ease-out"
-                style={{
-                    inset: '-2rem',
-                    opacity: isHighlighted ? 1 : 0,
-                    background: 'radial-gradient(circle, rgba(64, 176, 191, 0.2) 0%, rgba(64, 176, 191, 0.05) 50%, transparent 100%)',
-                    filter: 'blur(2.5rem)',
-                }}
-            />
-
-            {/* Content with text glow when highlighted */}
-            <div
-                className="relative z-10"
-                style={{
-                    textShadow: isHighlighted
-                        ? '0 0 30px rgba(64, 176, 191, 0.5), 0 0 60px rgba(64, 176, 191, 0.3)'
-                        : 'none',
-                    transition: 'text-shadow 0.7s ease-out',
-                }}
-            >
-                {children}
-            </div>
+            {children}
         </div>
     )
 }
