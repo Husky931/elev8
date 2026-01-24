@@ -6,6 +6,7 @@ import WeDesignSection from '@/components/WeDesignSection'
 import CameraSection from '@/components/CameraSection'
 import ImageGrid from '@/components/ImageGrid'
 import Footer from '@/components/Footer'
+import PreFooter from '@/components/PreFooter'
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <VideoSection videoSrc="/videos/Elev8-SHOWREELEvents_LR-nbW15_0u.mp4" />
       <CameraSection />
       <ImageGrid />
+      <PreFooter />
       <Footer />
     </main>
   )
