@@ -5,6 +5,7 @@ import Image from 'next/image'
 export default function PreFooter() {
     return (
         <section
+            id="vision"
             className="text-white text-center relative bg-cover bg-center"
             style={{
                 backgroundImage: 'url(/assets/backimg-CiHtMVGF.jpg)'
