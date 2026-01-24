@@ -2,6 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
+import PreFooter from '@/components/PreFooter'
+import Footer from '@/components/Footer'
 
 interface TextBlockProps {
     children: React.ReactNode
@@ -88,12 +90,47 @@ function TextBlock({ children }: TextBlockProps) {
 export default function Entertainment() {
     const [isMuted, setIsMuted] = useState(true)
     const videoRef = useRef<HTMLVideoElement>(null)
+    const imageRef = useRef<HTMLDivElement>(null)
+    const [imageTransform, setImageTransform] = useState(0)
 
     useEffect(() => {
         if (videoRef.current) {
             videoRef.current.muted = isMuted
         }
     }, [isMuted])
+
+    useEffect(() => {
+        const handleScroll = () => {
+            if (!imageRef.current) return
+
+            const rect = imageRef.current.getBoundingClientRect()
+            const windowHeight = window.innerHeight
+            const sectionTop = rect.top
+            const sectionHeight = rect.height
+
+            // Delay parallax start - only start when section is more visible (e.g., 30% into viewport)
+            const startThreshold = windowHeight * 0.6
+
+            // Calculate parallax effect when section is past the threshold
+            if (sectionTop < windowHeight - startThreshold && sectionTop + sectionHeight > startThreshold) {
+                // Parallax speed factor (0.3 means image moves slower than scroll)
+                const parallaxSpeed = 0.1
+                // Calculate how much the section has scrolled past the threshold
+                const scrollAmount = (windowHeight - startThreshold) - sectionTop
+                // Apply parallax transform (negative to move up as we scroll down)
+                const translateY = -scrollAmount * parallaxSpeed
+                setImageTransform(translateY)
+            } else {
+                // Reset when out of view or before threshold
+                setImageTransform(0)
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true })
+        handleScroll() // Initial calculation
+
+        return () => window.removeEventListener('scroll', handleScroll)
+    }, [])
 
     return (
         <main className="min-h-screen bg-black text-white overflow-x-hidden">
@@ -200,15 +237,27 @@ export default function Entertainment() {
                 </div>
             </section>
 
-            {/* Section 3: Image */}
-            <section className="w-full relative h-screen">
-                <Image
-                    src="/entertainment/image.jpg"
-                    alt="Entertainment"
-                    fill
-                    className="object-cover"
-                />
+            {/* Section 3: Image with parallax */}
+            <section ref={imageRef} className="w-full relative h-screen overflow-hidden mt-40">
+                <div
+                    className="absolute inset-0 w-full h-full"
+                    style={{
+                        transform: `translateY(${imageTransform}px)`,
+                        transition: 'transform 0.1s ease-out',
+                    }}
+                >
+                    <Image
+                        src="/entertainment/image.jpg"
+                        alt="Entertainment"
+                        fill
+                        className="object-cover"
+                    />
+                </div>
             </section>
+
+
+            {/* Footer */}
+            <Footer />
         </main>
     )
 }

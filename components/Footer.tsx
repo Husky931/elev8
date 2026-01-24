@@ -6,9 +6,6 @@ export default function Footer() {
   return (
     <footer className="bg-black text-white text-center">
 
-
-
-
       <div className="flex justify-center gap-8 mb-8 flex-wrap px-4">
         <div className="flex items-center bg-[#232323] p-10 px-16 w-[520px] rounded text-left">
           <div className="w-9 mr-4">
