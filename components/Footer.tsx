@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-black text-white text-center">
+    <footer id="contact" className="bg-black text-white text-center mt-20">
 
       <div className="flex justify-center gap-8 mb-8 flex-wrap px-4">
         <div className="flex items-center bg-[#232323] p-10 px-16 w-[520px] rounded text-left">

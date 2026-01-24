@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 export default function CameraSection() {
   return (
-    <section id="clients" className="relative w-full h-[600px] flex justify-center items-center flex-col text-center">
+    <section id="clients" className="relative w-full h-[900px] flex justify-center items-center flex-col text-center">
       <div className="absolute top-0 w-full h-[85px] bg-black z-[2] opacity-50"></div>
       <div className="absolute bottom-0 w-full h-[85px] bg-black z-[2] opacity-50"></div>
 

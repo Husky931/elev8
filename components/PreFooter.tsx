@@ -6,7 +6,7 @@ export default function PreFooter() {
     return (
         <section
             id="vision"
-            className="text-white text-center relative bg-cover bg-center"
+            className="text-white text-center relative bg-cover bg-center h-[900px]"
             style={{
                 backgroundImage: 'url(/assets/backimg-CiHtMVGF.jpg)'
             }}
