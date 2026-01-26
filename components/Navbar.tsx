@@ -28,14 +28,14 @@ export default function Navbar() {
       ]
     },
     {
-      label: 'Experimental',
+      label: 'Experiential',
       submenu: [
-        { label: 'WALKING WILD | MIZONE', href: '/experimental-marketing-case/mizone-walking-wild' },
-        { label: 'PINNACLE ANNUAL MEETING | THE NORTH FACE', href: '/experimental-marketing-case/the-north-face-pinnacle-annual-meeting' },
-        { label: 'AB-INBEV | BUDWEISER', href: '/experimental-marketing-case/budweiser-ab-inbev' },
-        { label: 'SPARTAN KIDS | APTAMIL', href: '/experimental-marketing-case/aptamil-spartan-kids' },
-        { label: 'HARBIN SUMMER FESTIVAL | HARBIN 1900', href: '/experimental-marketing-case/harbin-1900-summer-festival' },
-        { label: 'View all', href: '/experimental-marketing-cases' }
+        { label: 'WALKING WILD | MIZONE', href: '/experiential-marketing-case/mizone-walking-wild' },
+        { label: 'PINNACLE ANNUAL MEETING | THE NORTH FACE', href: '/experiential-marketing-case/the-north-face-pinnacle-annual-meeting' },
+        { label: 'AB-INBEV | BUDWEISER', href: '/experiential-marketing-case/budweiser-ab-inbev' },
+        { label: 'SPARTAN KIDS | APTAMIL', href: '/experiential-marketing-case/aptamil-spartan-kids' },
+        { label: 'HARBIN SUMMER FESTIVAL | HARBIN 1900', href: '/experiential-marketing-case/harbin-1900-summer-festival' },
+        { label: 'View all', href: '/experiential-marketing-cases' }
       ]
     },
     { label: 'Our Clients', href: '#clients' },
@@ -82,15 +82,15 @@ export default function Navbar() {
             <Image
               src="/assets/logo-Bo3Eh-NI.png"
               alt="ELEV8 Logo"
-              width={125}
-              height={65}
+              width={100}
+              height={50}
               className="w-[100px] md:w-[125px] h-auto"
             />
           </Link>
         </div>
 
         <div className="flex items-center">
-          <div className="hidden md:flex items-center text-white text-2xl cursor-pointer mr-6 font-normal">
+          <div className="hidden md:flex items-center text-white text-base cursor-pointer mr-6 font-normal">
             <span
               className={`px-2 transition-colors hover:text-gray-300 ${language === 'EN' ? 'font-bold' : ''}`}
               onClick={() => setLanguage('EN')}
@@ -133,7 +133,7 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
-                      className="w-full text-2xl md:text-3xl font-light text-white hover:text-gray-300 transition-colors py-4 md:py-5"
+                      className="w-full text-xl md:text-2xl font-light text-white hover:text-gray-300 transition-colors py-4 md:py-5"
                     >
                       {item.label}
                     </button>
@@ -163,7 +163,7 @@ export default function Navbar() {
                   <Link
                     href={item.href || '#'}
                     onClick={() => handleLinkClick(item.href || '#')}
-                    className="block w-full text-2xl md:text-3xl font-light text-white hover:text-gray-300 transition-colors py-4 md:py-5"
+                    className="block w-full text-xl md:text-2xl font-light text-white hover:text-gray-300 transition-colors py-4 md:py-5"
                   >
                     {item.label}
                   </Link>
@@ -173,7 +173,7 @@ export default function Navbar() {
           </ul>
 
           {/* Language selector for mobile */}
-          <div className="flex items-center justify-center text-white text-xl mt-10 pt-10 border-t border-white/20">
+          <div className="flex items-center justify-center text-white text-base mt-10 pt-10 border-t border-white/20">
             <span
               className={`px-3 cursor-pointer transition-colors ${language === 'EN' ? 'font-bold' : ''}`}
               onClick={() => setLanguage('EN')}

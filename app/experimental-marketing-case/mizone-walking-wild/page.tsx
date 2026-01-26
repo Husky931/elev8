@@ -9,12 +9,12 @@ export default function MizoneWalkingWild() {
         <h1 className="text-4xl md:text-6xl font-bold mb-8">WALKING WILD | MIZONE</h1>
         <div className="max-w-4xl">
           <p className="text-lg md:text-xl text-gray-300 mb-8">
-            An experimental outdoor adventure campaign that connected consumers with nature through innovative brand experiences.
+            An experiential outdoor adventure campaign that connected consumers with nature through innovative brand experiences.
           </p>
           <div className="bg-[#1a1a1a] p-8 rounded-lg mb-8">
             <h2 className="text-2xl font-semibold mb-4">Project Overview</h2>
             <p className="text-gray-400">
-              This case study demonstrates our experimental approach to marketing, creating unique outdoor brand activations.
+              This case study demonstrates our experiential approach to marketing, creating unique outdoor brand activations.
             </p>
           </div>
         </div>
