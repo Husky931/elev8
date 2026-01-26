@@ -11,7 +11,6 @@ import PreFooter from '@/components/PreFooter'
 export default function Home() {
   return (
     <main className="min-h-screen">
-      <Navbar />
       <HeroSection />
       <WeEngageSection />
       <VideoSection videoSrc="/videos/Elev8-SHOWREELCampaign_LR-U2S2vX0x.mp4" />
@@ -20,7 +19,6 @@ export default function Home() {
       <CameraSection />
       <ImageGrid />
       <PreFooter />
-      <Footer />
     </main>
   )
 }

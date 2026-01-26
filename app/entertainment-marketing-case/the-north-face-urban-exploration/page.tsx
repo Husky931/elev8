@@ -189,10 +189,6 @@ export default function UrbanExploration() {
           />
         </div>
       </section>
-
-
-      {/* Footer */}
-      <Footer />
     </main>
   )
 }
